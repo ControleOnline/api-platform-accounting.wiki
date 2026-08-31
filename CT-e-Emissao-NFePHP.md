@@ -91,10 +91,27 @@ sequenceDiagram
 ### 2. Consumo da fila
 
 - **Comando:** `php bin/console app:cte:emit [--limit=20]`
-- Também integrado ao pipeline de integrações (`CteEmissionService` / `tenant:integration:start` quando aplicável).
+- **Messenger / cron** `tenant:integration:start`: `IntegrationService::executeIntegration` resolve o handler pelo `queueName` e chama `CteEmissionService::integrate()`.
 - `CteEmissionProcessor`:
-  - Processa `Integration` com fila `cte_emission` **e** tarefas `invoice_task` tipo `cte_emission` em status pending.
-  - Status **somente** via `StatusService::discoveryStatus('processing'|'closed'|'error', …, 'invoice_task')`.
+  - Processa `Integration` com fila `cte_emission` / `CteEmission` **e** tarefas `invoice_task` tipo `cte_emission` em status pending.
+  - Status **somente** via `StatusService::discoveryStatus('processing'|'closed'|'error', …, 'invoice_task'|'integration')`.
+
+#### Caminho Messenger (hotfix app-community#689)
+
+Antes do hotfix, `CteEmissionService::integrate()` era um **stub**: criava `InvoiceTax` model 57 com chave/número fabricados e status **closed**, **sem** XML, **sem** assinatura e **sem** transmissão SEFAZ. A UI (`/cte`) mostrava Closed falso.
+
+**Contrato atual (obrigatório):**
+
+| Artefato | Responsabilidade |
+| --- | --- |
+| `CteEmissionService` | Thin handler: **apenas** `return $this->processor->processMessengerIntegration($integration)` |
+| `CteEmissionProcessor::processMessengerIntegration` | Normaliza body/payload (`invoiceTaxIds`/`selected` + `cfop` + `extra`); exige ids e CFOP; delega a `processTask` |
+| `processTask` | processing → build → signAndSend → persistCte (Closed **somente** após XML autorizado) |
+| `processIntegrations` | Em sucesso marca Integration closed; em **qualquer** exceção marca **error** (nunca closed silencioso) |
+
+`app:cte:emit` e o caminho messenger compartilham **a mesma** implementação (`CteEmissionProcessor`). Não deve existir segundo caminho que invente Closed.
+
+Referência de produto: [app-community#689](https://github.com/ControleOnline/app-community/issues/689).
 
 ### 3. Montagem do XML
 
@@ -168,7 +185,8 @@ Cobrem montagem, carga de config e fluxo do processor (com mocks de SEFAZ/persis
 
 | Destino | URL |
 | --- | --- |
-| Issue | https://github.com/ControleOnline/api-platform-accounting/issues/16 |
+| Issue (NFePHP + DACTE) | https://github.com/ControleOnline/api-platform-accounting/issues/16 |
+| Issue (worker stub Closed falso) | https://github.com/ControleOnline/app-community/issues/689 |
 | Home do módulo | https://github.com/ControleOnline/api-platform-accounting/wiki |
 | Wiki API (pai) | https://github.com/ControleOnline/api-community/wiki |
 | Wiki App | https://github.com/ControleOnline/app-community/wiki |

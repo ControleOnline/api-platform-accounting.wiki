@@ -41,7 +41,7 @@ Home base da wiki tecnica do submodulo `api-platform-accounting`.
 
 | Página | O que documenta |
 | --- | --- |
-| [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission`, montagem modelo 57, certificado da empresa, SEFAZ, persistência, PDF DACTE (#16) |
+| [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission` / Messenger `CteEmission`; `CteEmissionProcessor` único; Closed só após SEFAZ; DACTE; #16 + app-community#689 |
 
 ### Serialização e contratos transversais
 
