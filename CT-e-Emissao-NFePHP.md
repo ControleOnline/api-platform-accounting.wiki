@@ -180,3 +180,9 @@ Cobrem montagem, carga de config e fluxo do processor (com mocks de SEFAZ/persis
 - Novos campos de layout CT-e: preferir extensão em `CteXmlBuilder` e testes unitários; evitar crescer o processor.
 - Mudança de versão de schema SEFAZ: alinhar `schemes` / `versao` em `CteSefazClient` e validar em homologação (`tpAmb=2`).
 - Certificado: nunca logar senha ou conteúdo binário do PFX; apenas existência/ausência.
+
+## Listagem CT-e (status e cor)
+
+A coleção `GET /invoice_taxes?invoiceModel=57` usa normalização `invoice_tax:read`. O `Status` embutido só serializa `id`/`status`/`realStatus`/`color` se esses campos declararem o grupo `invoice_tax:read` na entidade compartilhada `Status` (`api-platform-common`).
+
+Documentação canônica: [Status — grupos de serialização para recursos aninhados](https://github.com/ControleOnline/api-platform-common/wiki/Status-Serialization-Groups) (fix #32).
