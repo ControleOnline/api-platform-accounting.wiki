@@ -24,31 +24,35 @@
 
 ## Objetivo
 
-Home base da wiki tecnica do submodulo `api-platform-accounting`.
+Home base da wiki técnica do submódulo `api-platform-accounting`.
 
-## Acesso rapido
+## Acesso rápido
 
 | Destino | Link |
 | --- | --- |
-| Repositorio | https://github.com/ControleOnline/api-platform-accounting |
-| Wiki principal | https://github.com/ControleOnline/api-community/wiki |
-| Wiki complementar | https://github.com/ControleOnline/app-community/wiki |
+| Repositório | https://github.com/ControleOnline/api-platform-accounting |
+| Wiki principal (API) | https://github.com/ControleOnline/api-community/wiki |
+| Wiki complementar (App) | https://github.com/ControleOnline/app-community/wiki |
 | Documentação para clientes | https://ajuda.controleonline.com/ |
-| read.me | https://read.me/ |
-| Linkra | https://linkra.co/ |
 
-## Padrão
+## Categorias
 
-1. logo institucional
-2. botao de doacao e site
-3. resumo do proposito do submodulo
-4. links para a wiki principal e para a wiki complementar
-5. contratos, integracoes e troubleshooting do proprio modulo
+### Fiscal / documentos eletrônicos
+
+| Página | O que documenta |
+| --- | --- |
+| [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission`, montagem modelo 57, certificado da empresa, SEFAZ, persistência, PDF DACTE (#16) |
+
+### Instalação e operação
+
+| Página | O que documenta |
+| --- | --- |
+| [Instalação](Instalacao) | Referências de instalação do módulo accounting |
+
+### README migrado
+
+- [README](README)
 
 ## Contexto
 
-Esta pagina deve ser a porta de entrada do modulo. Quando o modulo precisar de detalhe funcional, a documentacao continua nesta wiki e nao no AGENTS.md.
-
-## README migrado do repositorio
-
-- [README](README)
+Esta página é a porta de entrada do módulo. Detalhes funcionais e contratos ficam nas páginas de categoria; o `AGENTS.md` do repositório serve apenas como ponte curta de navegação.
