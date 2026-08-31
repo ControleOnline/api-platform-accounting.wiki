@@ -24,9 +24,9 @@
 
 ## Objetivo
 
-Home base da wiki técnica do submódulo `api-platform-accounting`.
+Home base da wiki tecnica do submodulo `api-platform-accounting`.
 
-## Acesso rápido
+## Acesso rapido
 
 | Destino | Link |
 | --- | --- |
@@ -42,6 +42,12 @@ Home base da wiki técnica do submódulo `api-platform-accounting`.
 | Página | O que documenta |
 | --- | --- |
 | [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission`, montagem modelo 57, certificado da empresa, SEFAZ, persistência, PDF DACTE (#16) |
+
+### Serialização e contratos transversais
+
+| Página | O que documenta |
+| --- | --- |
+| [Status — grupos de serialização (api-platform-common)](https://github.com/ControleOnline/api-platform-common/wiki/Status-Serialization-Groups) | `invoice_tax:read` em Status para que status/cor apareçam na listagem CT-e (`invoiceModel=57`) |
 
 ### Instalação e operação
 
