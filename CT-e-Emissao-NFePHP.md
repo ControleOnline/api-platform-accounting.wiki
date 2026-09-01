@@ -1,6 +1,9 @@
 # CT-e — Emissão com NFePHP (sped-cte) e DACTE (sped-da)
 
-Documentação técnica do fluxo de **emissão real de CT-e (modelo 57)** no módulo `api-platform-accounting`, implementado na issue [#16](https://github.com/ControleOnline/api-platform-accounting/issues/16).
+Documentação técnica do fluxo de **emissão real de CT-e (modelo 57)** no módulo `api-platform-accounting`.
+
+Implementação principal: issue [#16](https://github.com/ControleOnline/api-platform-accounting/issues/16) (NFePHP + DACTE).  
+Correção de validação de quantidade de NFs: issue [#26](https://github.com/ControleOnline/api-platform-accounting/issues/26) (mínimo **1** NF, alinhado à prática fiscal).
 
 ## Objetivo
 
@@ -86,7 +89,14 @@ sequenceDiagram
   - `cfop` (obrigatório)
   - `extra` (opcional): `natOp`, `rntrc`, `xMunEnv`, `UFEnv`, etc.
 - Cria `Integration` com `queueName`/`taskType` de emissão CT-e e vincula as NFs imediatamente (para a listagem `without-cte` não as reexibir enquanto pendente).
-- Validações: ao menos uma NF; NFs existem; não possuem `cte` nem `integration` em andamento; isolamento multi-tenant (exceto `ROLE_SUPER`).
+- **Validações de negócio** (`EmitCteService::emit`):
+  - **Mínimo 1 NF** (`count($ids) < 1` → 400 com mensagem *"Selecione ao menos uma NF para emitir o CT-e."*). Um CT-e pode referenciar uma única NF-e (caso mais comum na legislação e na prática); agrupar várias NFs do mesmo remetente/destinatário é opcional, não obrigatório. Correção da validação rígida anterior (`< 2`) em [#26](https://github.com/ControleOnline/api-platform-accounting/issues/26).
+  - Lista não vazia após normalização (`intval` + unique + filter).
+  - CFOP obrigatório (não vazio).
+  - Todas as NFs existem no repositório; caso contrário 400.
+  - NFs não possuem `cte` nem `integration` em andamento (já ocupadas).
+  - Isolamento multi-tenant: `assertTenantCanEmit` (exceto `ROLE_SUPER`).
+  - Payload de bind de arrays usa `Doctrine\DBAL\ArrayParameterType::INTEGER` (compatível DBAL 3+/4; evita `Connection::PARAM_INT_ARRAY` removido).
 
 ### 2. Consumo da fila
 
@@ -186,6 +196,7 @@ Cobrem montagem, carga de config e fluxo do processor (com mocks de SEFAZ/persis
 | Destino | URL |
 | --- | --- |
 | Issue (NFePHP + DACTE) | https://github.com/ControleOnline/api-platform-accounting/issues/16 |
+| Issue (mínimo 1 NF no emit-cte) | https://github.com/ControleOnline/api-platform-accounting/issues/26 |
 | Issue (worker stub Closed falso) | https://github.com/ControleOnline/app-community/issues/689 |
 | Home do módulo | https://github.com/ControleOnline/api-platform-accounting/wiki |
 | Wiki API (pai) | https://github.com/ControleOnline/api-community/wiki |
