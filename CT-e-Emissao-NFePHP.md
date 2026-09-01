@@ -36,6 +36,9 @@ Consumir a fila de emissão de CT-e (`cte_emission` / `invoice_task` tipo `cte_e
 
 O módulo **não** deve assumir regras de tela, seleção de NFs ou layout de listagem — isso permanece na UI. A API só recebe `invoiceTaxIds` + `cfop` (+ `extra` opcional) e processa de forma assíncrona.
 
+UI de **consulta** (não emissão): [CT-e — Detalhe e PDF (DACTE)](https://github.com/ControleOnline/ui-logistic/wiki/CT-e-Detalhe-e-PDF) — lista `/cte` aba CTE, modal PDF e página `/cte/detail` read-only (ui-logistic#34). O endpoint de download continua neste módulo.
+
+
 ## Configuração fiscal da empresa
 
 Lida por `CteFiscalConfig` a partir das configs da empresa emissora (aba Fiscal / Receita Federal):
