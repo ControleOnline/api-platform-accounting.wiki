@@ -41,7 +41,7 @@ Home base da wiki tecnica do submodulo `api-platform-accounting`.
 
 | Página | O que documenta |
 | --- | --- |
-| [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission` / Messenger `CteEmission`; `CteEmissionProcessor` único; Closed só após SEFAZ; DACTE; mínimo **1** NF no emit-cte (#16 + #26 + app-community#689) |
+| [CT-e — Emissão com NFePHP e DACTE](CT-e-Emissao-NFePHP) | Fila `cte_emission` / Messenger `CteEmission`; Closed só após SEFAZ; DACTE; mínimo **1** NF; **vínculo imediato** `invoice_task_id` no emit-cte para `without-cte` (#16 + #26 + #27 + app-community#689) |
 
 ### Serialização e contratos transversais
 
